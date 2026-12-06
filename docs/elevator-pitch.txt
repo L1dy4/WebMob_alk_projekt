@@ -1,68 +1,206 @@
-GDE MeetingNotes
-Elevator Pitch szövegek és képernyős forgatókönyvek
+GÁBOR DÉNES EGYETEM – WEB- ÉS MOBILALKALMAZÁS-FEJLESZTÉS
+W04 és M04 – EGYÉNI ELEVATOR PITCH VIDEÓK
+4 csapattag × 2 tantárgy = 8 külön videó
 
-A szerepköröket a tényleges munkamegosztás alapján rendeljétek a négy csapattaghoz. A kapcsos zárójeles mondatot csak igazolható saját munkával töltsétek ki. A minták felolvasva, a képernyőn végzett lépésekkel együtt egy-két percre készültek.
+HASZNÁLATI ÚTMUTATÓ
 
-W04 • 1. Felhasználói felület
+- Mindegyik szöveg egy külön, nagyjából 1–2 perces videóhoz készült, a képernyős bemutatóval együtt.
+- A [NÉV] és [SAJÁT HOZZÁJÁRULÁS] helyére a saját adataid és a ténylegesen elvégzett munkád kerüljön. A szerepek javaslatok. A Neptun-kódot csak akkor írd ki, ha azt az oktató kéri.
+- A KÉPERNYŐN rész a felvételhez tartozik, ezt nem kell felolvasni. Használj tesztadatokat, és a belépést intézd el a felvétel előtt.
+- Az M04 képernyős bemutató előtt próbáld ki a gombot egy tényleges naptáralkalmazással. A bemutatóban azokat a kézi próbákat nevezd sikeresnek, amelyek valóban lefutottak.
 
-Szöveg
-A webes beadandónkban két megbeszélés szövegét lehet egy képernyőn összevetni. Ha például két egymást követő ülésen ugyanarról beszéltünk, gyorsan meg lehet nézni, mi változott. Az Összehasonlítás menüpontban először kiválasztom a két megbeszélést, aztán megadom, hogy az átiratokat vagy az összefoglalókat szeretném látni. A két oldalon a cím és az időpont is megjelenik, így követhető, melyik anyagot nézem. A törölt rész balra, a hozzáadott rész jobbra kap jelölést. {A saját hozzájárulásom a felületen … volt.} Most átváltok az összefoglalókra, amelyek ebben a példában azonosak, így nincs kiemelt eltérés.
+======================================================================
+I. WEBALKALMAZÁS-FEJLESZTÉS – W04
+Két megbeszélés összehasonlítása
+======================================================================
 
-Képernyő
-0:00–0:25 Megnyitni az Összehasonlítás nézetet. 0:25–0:50 Kijelölni két tesztmegbeszélést és megmutatni a címeket. 0:50–1:15 Átváltani az összefoglalókra, majd megmutatni a saját módosítást.
+W04 – 1. CSAPATTAG – FELHASZNÁLÓI FELÜLET
+Javasolt szerep – a két kiválasztó, a nézet és a jelölések bemutatása
 
-W04 • 2. A különbségek kiemelése
+FELOLVASANDÓ SZÖVEG
 
-Szöveg
-Két hosszabb átiratnál nehéz elsőre észrevenni, ha például megváltozott egy határidő. A webes funkciónk a két szöveget összeveti. Ebben a példában hétfő helyett kedd szerepel a második megbeszélésben. A régi kifejezést áthúzás, az újat aláhúzás jelöli, a környező szöveg olvasható marad. Rövidebb anyagnál szavak és írásjelek szerint hasonlítunk, hosszabb szövegnél soronként. {A saját hozzájárulásom az összehasonlításhoz … volt.} Megmutatok egy azonos szövegpárt is, amelynél egyetlen szó sem kap változásjelölést. A példákhoz magyar ékezetes és többsoros tesztszöveget használtunk.
+Sziasztok, [NÉV] vagyok. A W04-es beadandóban a MeetingNotes webalkalmazáshoz készítettünk egy összehasonlító nézetet. Ha két egymást követő ülésen ugyanarról volt szó, így gyorsabban vissza lehet keresni, mi változott a két megbeszélés között.
 
-Képernyő
-0:00–0:30 Mutatni a hétfő/kedd eltérést. 0:30–0:55 Váltani egy azonos párra. 0:55–1:15 Megnyitni az összehasonlító kódrészletet vagy a hozzá tartozó tesztet.
+A saját hozzájárulásom [SAJÁT HOZZÁJÁRULÁS]. Az Összehasonlítás képernyőn két külön megbeszélést választok ki. Mindkét oszlop tetején látszik a cím és az időpont, így követhető, hogy melyik szöveg melyik üléshez tartozik. Az első oldalon az eltávolított, a másodikon a hozzáadott részek kapnak jelölést.
 
-W04 • 3. API és adatkezelés
+Most az átirat nézetben mutatok egy eltérést, majd ugyanennél a két megbeszélésnél átváltok az összefoglalóra. A tesztadatban a két összefoglaló egyezik, ezért itt a felület az egyezést jelzi. A kétféle eredményt ugyanabból a nézetből lehet megnézni.
 
-Szöveg
-A W04 képernyő a meglévő MeetingNotes szolgáltatást használja. A bejelentkezett fiók a saját megbeszéléseiből választhat. Kiválasztás után a kliens lekéri a két megbeszélés részleteit, majd a megfelelő átiratot vagy összefoglalót. Minden szöveg olvasható adatként kerül a képernyőre, ezért egy HTML-nek látszó rész is karakterekként jelenik meg. A folyamatosan futó feldolgozásokhoz és a megszakadt hálózati kérésekhez külön visszajelzést adunk. {Az API használatához és az adatkezeléshez a saját hozzájárulásom … volt.} A tesztben két külön fiók adataival ellenőrizhető, hogy a választóban csak a bejelentkezett fiók saját megbeszélései jelennek meg.
+KÉPERNYŐN
+1. Nyisd meg az Összehasonlítás menüpontot, és válassz két előkészített megbeszélést.
+2. Mutasd a címeket, az időpontokat és legalább egy eltérést az átiratokban.
+3. Válts összefoglalóra, és mutasd az egyezés visszajelzését.
+4. Mutass rá arra a felületi részre, amelyhez hozzájárultál.
 
-Képernyő
-0:00–0:25 Megmutatni a tulajdonos tesztfiók listáját. 0:25–0:55 Megjeleníteni a HTML-nek látszó tesztszöveget vagy a feldolgozás alatt álló eredményt. 0:55–1:15 Megmutatni az API-kérést vagy az adatkezelési tesztet.
+Kapcsolódó fájlok
+MeetingNotes_HTML5/index.html, MeetingNotes_HTML5/css/site.css, MeetingNotes_HTML5/js/comparison.js
 
-W04 • 4. Tesztelés
+----------------------------------------------------------------------
 
-Szöveg
-A webes funkciónál azt ellenőriztük, hogy két azonos szöveg között nincs hamis eltérés, az eltérő részek olvashatók, és a HTML-szerű tartalom szövegként jelenik meg. Az egységtesztek lefedik a többsoros és a hosszú magyar szövegeket. A Chromium-próbákban megnéztük a hiányzó eredményt, a szerverhibát és a lekérés közbeni gyors nézetváltást is. A valódi .NET és OmegaAI szolgáltatáson előre elkészített tesztátiratokkal futott le a böngészős integráció. {A saját hozzájárulásom a teszteléshez … volt.} Most megmutatom, hogy melyik teszt fut le, és hogyan látszik ugyanaz a feltétel a webes felületen.
+W04 – 2. CSAPATTAG – A KÜLÖNBSÉGEK KIEMELÉSE
+Javasolt szerep – az összehasonlítás működése és a jelölések ellenőrzése
 
-Képernyő
-0:00–0:25 Megnyitni a tesztet vagy annak tényleges eredményét. 0:25–0:55 A felületen megmutatni a megfelelő esetet. 0:55–1:15 Megmutatni a tesztjegyzőkönyvet.
+FELOLVASANDÓ SZÖVEG
 
-M04 • 1. Android-rendszerintegráció
+Sziasztok, [NÉV] vagyok. A W04-es feladatunk célja, hogy két megbeszélés átiratában vagy összefoglalójában könnyen észrevehető legyen, hol változott a szöveg. Például ki lehet szúrni, ha a második ülésen módosult egy határidő.
 
-Szöveg
-A mobilos funkció egy meglévő megbeszélésből előre kitöltött naptáreseményt készít. A részleteknél megnyomom a Hozzáadás a naptárhoz gombot. Az Android átadja a címet és a két időpontot a naptáralkalmazás szerkesztőjének. Innen a telefon szokásos felületén lehet átírni a címet vagy az időpontot, majd menteni vagy visszalépni. Ez a folyamat a rendszer eseménylétrehozó kérését használja, ezért a MeetingNotes alkalmazásnak saját naptárírási jogosultságot sem kell kérnie. {A saját hozzájárulásom az Android-rendszerintegrációhoz … volt.} A bemutatóban megmutatom a két képernyő közötti átadást és a naptár űrlapját.
+A saját hozzájárulásom [SAJÁT HOZZÁJÁRULÁS]. Az összehasonlítás a böngészőben fut. Rövidebb szövegeknél a szavak és az írásjelek eltéréseit lehet látni. Hosszabb átiratnál a rendszer teljes sorokat vet össze, hogy a számítás kezelhető maradjon.
 
-Képernyő
-0:00–0:25 Androidon megnyitni a megbeszélést. 0:25–0:50 Megnyomni a gombot, majd megmutatni a naptár adatait. 0:50–1:15 Visszalépni mentés nélkül, és megmutatni az Intent megvalósítását.
+A példában bal oldalon áthúzás jelöli a korábbi kifejezést, jobb oldalon aláhúzás mutatja az új változatot. A körülötte lévő szöveg mindkét oszlopban olvasható marad. Ezután megmutatom ugyanennek a próbának az azonos szövegekkel készült változatát. Az egységteszt külön ellenőrzi, hogy egyezéskor egyik szöveghez sem kerül hozzáadás- vagy törlésjelölés.
 
-M04 • 2. Dátum és időpont
+KÉPERNYŐN
+1. Mutass egy rövid, egyértelmű szövegváltozást a két oszlopban.
+2. Mutasd meg az áthúzást és az aláhúzást.
+3. Válts egy azonos szövegpárra.
+4. Mutasd a saját módosításodat vagy az ahhoz kapcsolódó tesztesetet.
 
-Szöveg
-A naptár számára a pontos időpontot kell átadni. A szerver dátumából megtartjuk a megadott időzónaeltolást. A régebbi, eltolás nélküli adatok a telefon helyi időzónájában értendők. Ebben a példában a megbeszélés este 23:45-kor kezdődik, és fél órás, ezért az űrlapon a befejezés már másnap 00:15. Ha a szerver még nem adott meg időtartamot, 60 perccel számolunk, és ezt becslésként jelezzük. {Az időkezeléshez a saját hozzájárulásom … volt.} Az egységtesztekben az éjfél körüli esetet, a nyári és téli időt, valamint a hibás dátumot is külön ellenőriztük.
+Kapcsolódó fájlok
+MeetingNotes_HTML5/js/comparison.js, MeetingNotes_HTML5/tests/comparison.test.cjs
 
-Képernyő
-0:00–0:25 Megmutatni az éjfélközeli teszteseményt. 0:25–0:55 Kiolvasni az űrlap két dátumát. 0:55–1:15 Megmutatni az időzónatesztet vagy a becslés megjegyzését.
+----------------------------------------------------------------------
 
-M04 • 3. Felhasználói folyamat
+W04 – 3. CSAPATTAG – API ÉS ADATKEZELÉS
+Javasolt szerep – a saját megbeszélések lekérése és a szöveg megjelenítése
 
-Szöveg
-A megbeszélés részleteinél egy gombot adtunk a meglévő Android-felülethez. A gomb az adatok betöltése után használható. A naptári űrlapon a megbeszélés címe és időpontja már szerepel, így csak átnézem, és ha szeretném, javítom vagy elmentem. Ha visszalépek, nem jön létre esemény. Hiányzó kezdési időpontnál vagy elérhető naptár hiányában az alkalmazás rövid magyar üzenetet mutat. {A saját hozzájárulásom ehhez a folyamathoz … volt.} A bemutatóban először a normál útvonalat mutatom meg, utána egy olyan megbeszélést, amelyhez nincs érvényes kezdési idő.
+FELOLVASANDÓ SZÖVEG
 
-Képernyő
-0:00–0:25 Megnyitni a részleteket. 0:25–0:55 Szerkeszthető naptárűrlapot mutatni. 0:55–1:15 Megnyitni a hiányos teszttételt és megmutatni az üzenetet.
+Sziasztok, [NÉV] vagyok. A W04-es fejlesztés az Összehasonlítás nézetet adja hozzá a MeetingNotes webalkalmazáshoz. A képernyő a bejelentkezett felhasználó saját megbeszéléseit kínálja fel, és a meglévő szerverről tölti be a hozzájuk tartozó eredményeket.
 
-M04 • 4. Android-tesztelés
+A saját hozzájárulásom [SAJÁT HOZZÁJÁRULÁS]. Kiválasztás után a kliens lekéri a két megbeszélés részleteit, majd az átiratokat vagy az összefoglalókat. A szöveget karakterekként írjuk ki a felületre. Ha a tesztátiratban például egy HTML-címkének látszó rész van, a címke olvasható marad, és a böngésző nem értelmezi formázásként.
 
-Szöveg
-A mobilos beadandó egységtesztjei ellenőrzik az időzónákat, az éjfél körüli időpontokat, a hibás kezdést és a hiányzó időtartam esetére számolt becslést. Külön Android-teszt vizsgálja, milyen mezőkkel nyitná meg a program a naptár űrlapját. A tényleges naptáros próbán a címet és az időpontokat az űrlapon ellenőrizzük, majd mentés nélkül bezárjuk. Ehhez a projekthez debug APK is fordítható. {A saját hozzájárulásom az ellenőrzéshez … volt.} Most megmutatom a tényleges teszteredményeket. Külön jelzem azokat a próbákat, amelyek még kézi ellenőrzésre várnak.
+A valódi API-val két külön tesztfiókon is ellenőriztük a hozzáférést. Az egyik fiók listájában csak a saját megbeszélései szerepeltek, és egy másik fiók átiratát sem tudta megnyitni. Most megmutatom a saját listát és a szöveg megjelenítését.
 
-Képernyő
-0:00–0:25 Megnyitni a Kotlin egységteszt eredményét. 0:25–0:50 Megmutatni az Android Intent tesztet és annak tényleges státuszát. 0:50–1:15 Megmutatni a debug buildet és az eszközös próbát, amennyiben az már elkészült.
+KÉPERNYŐN
+1. A már beléptetett tesztfiókban nyisd meg a két kiválasztót.
+2. Mutass HTML-címkének látszó tesztszöveget az átiratban.
+3. Mutasd a két tesztfiókhoz tartozó ellenőrzést a tesztjegyzőkönyvben vagy a CI-futásban.
+4. Mutasd meg azt a kódrészletet vagy tesztet, amelyen dolgoztál.
+
+Kapcsolódó fájlok
+MeetingNotes_HTML5/js/app.js, MeetingNotes_HTML5/js/comparison.js, tests/integration_meetingnotes.py
+
+----------------------------------------------------------------------
+
+W04 – 4. CSAPATTAG – TESZTELÉS
+Javasolt szerep – egységtesztek, böngészős próbák és backend-integráció
+
+FELOLVASANDÓ SZÖVEG
+
+Sziasztok, [NÉV] vagyok. A W04-es beadandónkban két megbeszélés szövegét lehet egymás mellett összehasonlítani. A saját hozzájárulásom [SAJÁT HOZZÁJÁRULÁS].
+
+Az egységtesztekben megnéztük az azonos szövegeket, a többsoros eltéréseket és a hosszú átiratokat. Chromiumban a felhasználói felületet is ellenőriztük. Az egyik próbában az eredmény még feldolgozás alatt van, egy másikban a szerver hibát jelez. Kipróbáltuk azt is, hogy nézetváltás után egy későn beérkező válasz nem írja felül az aktuális eredményt.
+
+Az integrációs tesztben a .NET API, az SQLite-adatbázis és az OmegaAI szolgáltatás is futott. Az összehasonlításhoz előkészített tesztátiratokat és összefoglalókat használtunk. Most egy sikeres böngészős próbát mutatok meg, majd megkeresem ugyanazt az esetet a tesztjegyzőkönyvben. Így látszik, mi volt az elvárt eredmény, és mit figyeltünk meg.
+
+KÉPERNYŐN
+1. Nyisd meg a sikeres webes CI-futást.
+2. Mutasd meg az egyik ellenőrzött hibajelzést vagy a két azonos összefoglalót.
+3. Mutasd a kiválasztott esetet a tesztjegyzőkönyvben.
+4. Nyisd meg a sikeres integrációs futást, ha erről a munkáról is beszélsz.
+
+Kapcsolódó fájlok
+MeetingNotes_HTML5/tests/comparison.test.cjs, MeetingNotes_HTML5/tests/comparison.browser.cjs, tests/integration_meetingnotes.py
+Sikeres webes futás – https://github.com/L1dy4/WebMob_alk_projekt/actions/runs/47666861812
+Sikeres integrációs futás – https://github.com/L1dy4/WebMob_alk_projekt/actions/runs/47666861823
+
+======================================================================
+II. MOBILALKALMAZÁS-FEJLESZTÉS – M04
+Megbeszélés felvétele a telefon naptárába
+======================================================================
+
+M04 – 1. CSAPATTAG – ANDROID-RENDSZERINTEGRÁCIÓ
+Javasolt szerep – a natív naptárűrlap megnyitása
+
+FELOLVASANDÓ SZÖVEG
+
+Sziasztok, [NÉV] vagyok. Az M04-es feladatban a MeetingNotes Android-alkalmazásból egy megbeszélést át lehet adni a telefon naptárának. Ez akkor hasznos, ha az esemény már szerepel a MeetingNotesban, és a címét meg az időpontját nem szeretnénk külön begépelni.
+
+A saját hozzájárulásom [SAJÁT HOZZÁJÁRULÁS]. A megbeszélés részleteinél a Hozzáadás a naptárhoz gomb indítja el az átadást. Az Androidnak egy ACTION_INSERT típusú Intentet küldünk. Ebbe kerül a cím, a kezdés és a befejezés, majd a naptáralkalmazás a saját szerkesztőjében mutatja ezeket a mezőket.
+
+A mentés a naptárban történik, a felhasználó jóváhagyásával. Emiatt a MeetingNotesnak külön naptárírási engedélyt sem kell kérnie. A bemutatóban a részletező képernyőről indulok, majd a naptár szerkesztőjében mutatom meg az átadott adatokat.
+
+KÉPERNYŐN
+1. Nyiss meg egy érvényes időpontú tesztmegbeszélést.
+2. Nyomd meg a Hozzáadás a naptárhoz gombot.
+3. Mutasd meg a naptárban a kitöltött címet és a két időpontot.
+4. Jelenítsd meg az átadáshoz tartozó kódrészletet, ha ez a saját részed.
+
+Kapcsolódó fájlok
+MainActivity.kt, CalendarIntent.kt az Android-projektben
+
+----------------------------------------------------------------------
+
+M04 – 2. CSAPATTAG – DÁTUM ÉS IDŐPONT
+Javasolt szerep – az időzóna, a végidő és a hiányzó adatok kezelése
+
+FELOLVASANDÓ SZÖVEG
+
+Sziasztok, [NÉV] vagyok. Az M04-es fejlesztésben a MeetingNotes a naptárnak is át tudja adni egy megbeszélés időpontját. Ehhez a szervertől kapott kezdést és a megbeszélés hosszát olyan időértékké alakítjuk, amelyet az Android naptára használni tud.
+
+A saját hozzájárulásom [SAJÁT HOZZÁJÁRULÁS]. Ha a szerver megadja az időzóna-eltolást, az időpont kiszámításakor azt vesszük figyelembe. Eltolás nélküli kezdésnél a telefon helyi időzónáját használjuk. Ha az időtartam hiányzik, 60 perccel számolunk, és az esemény leírásában jelezzük, hogy ez becslés.
+
+A példában a megbeszélés 23:45-kor kezdődik és harminc percig tart, ezért a befejezés már másnap 00:15-re esik. Az egységtesztekben az éjfél körüli esetet, a nyári és téli időzónát, valamint az érvénytelen kezdést külön ellenőriztük.
+
+KÉPERNYŐN
+1. Mutass egy ismert kezdésű és hosszúságú tesztmegbeszélést.
+2. Ha rendelkezésre áll, mutasd az éjfélközeli példát a naptárűrlapon. Más esetben mutasd az erre készült egységtesztet.
+3. Mutasd meg a 60 perces becslés megjegyzését vagy a hozzá tartozó tesztet.
+4. Mutass rá a saját időkezelési módosításodra vagy ellenőrzésedre.
+
+Kapcsolódó fájlok
+MeetingCalendar.kt, MeetingCalendarTest.kt az Android-projektben
+
+----------------------------------------------------------------------
+
+M04 – 3. CSAPATTAG – FELHASZNÁLÓI FOLYAMAT
+Javasolt szerep – a mentés, a visszalépés és a hibaüzenetek bemutatása
+
+FELOLVASANDÓ SZÖVEG
+
+Sziasztok, [NÉV] vagyok. Az M04-es beadandó a megbeszélések részleteit egészíti ki egy naptárgombbal. A felhasználó a részletek betöltése után egy gombnyomással megnyithatja az előre kitöltött naptárűrlapot.
+
+A saját hozzájárulásom [SAJÁT HOZZÁJÁRULÁS]. Az űrlapon a cím, a kezdés és a befejezés már ki van töltve. Ezeket a naptárban át lehet írni. Ha a felhasználó mégse szeretné felvenni az eseményt, bezárhatja az űrlapot mentés nélkül. A MeetingNotes ebben a folyamatban az adatokat adja át, az esemény létrehozásáról a naptár felületén lehet dönteni.
+
+A hiányzó kezdési időponthoz és a naptáralkalmazás hiányához magyar hibaüzenet tartozik. A bemutatóban először a szokásos felhasználói utat követem végig, majd megmutatom a visszalépést az űrlapról.
+
+KÉPERNYŐN
+1. Nyisd meg a tesztmegbeszélés részleteit.
+2. Nyisd meg a naptárűrlapot, és mutasd meg, hogy a cím szerkeszthető.
+3. Lépj vissza mentés nélkül. A felvételhez előzetesen ellenőrizd az eredményt a naptárban is.
+4. Ha élőben reprodukálható, mutasd meg a hiányzó időponthoz vagy naptárhoz tartozó üzenetet.
+
+Kapcsolódó fájl
+MainActivity.kt az Android-projektben
+
+----------------------------------------------------------------------
+
+M04 – 4. CSAPATTAG – ANDROID-TESZTELÉS
+Javasolt szerep – APK-fordítás, egységteszt és emulátoros ellenőrzés
+
+FELOLVASANDÓ SZÖVEG
+
+Sziasztok, [NÉV] vagyok. Az M04-es fejlesztés a MeetingNotesból előre kitöltött naptárűrlapot nyit meg. A saját hozzájárulásom [SAJÁT HOZZÁJÁRULÁS].
+
+Az egységtesztekben ellenőriztük, hogy éjfél közelében helyes legyen a befejezési idő, hiányzó időtartamnál megjelenjen a 60 perces becslés, és érvénytelen kezdésből ne álljon elő naptári esemény. Android 15 emulátoron külön teszt futott arra, hogy a cím, a kezdés és a befejezés a megfelelő mezőkben kerüljön az Android Intentbe.
+
+A szerveres integráció során azt ellenőriztük, hogy a mobilos funkcióhoz szükséges mezők a valódi API-ból elérhetők. A debug APK elkészült. Most megmutatom a sikeres Android CI-futást és a jegyzőkönyvben az emulátoros ellenőrzéshez tartozó esetet. A naptárban végzett kézi próbáról a felvételkor a friss teszteredmény alapján számolok be.
+
+KÉPERNYŐN
+1. Nyisd meg az Android CI-futást, és mutasd az APK- és az emulátorjob eredményét.
+2. Mutasd a CalendarIntentTest ellenőrzéseit vagy az M04-05 sort a tesztjegyzőkönyvben.
+3. Ha a valódi naptárpróbát elvégeztétek, mutasd az űrlapot és az ellenőrzés eredményét.
+4. Ha a kézi próba még nyitott, a bemutatóban csak az automatizált ellenőrzés eredményét ismertesd.
+
+Kapcsolódó fájlok
+MeetingCalendarTest.kt, CalendarIntentTest.kt, .github/workflows/android.yml
+Sikeres Android-futás – https://github.com/L1dy4/WebMob_alk_projekt/actions/runs/47666861830
+Sikeres integrációs futás – https://github.com/L1dy4/WebMob_alk_projekt/actions/runs/47666861823
+
+======================================================================
+KÖZÖS EMLÉKEZTETŐ A FELVÉTELHEZ
+======================================================================
+
+- Javasolt fájlnevek: W04_01_NEV.mp4 – W04_04_NEV.mp4 és M04_01_NEV.mp4 – M04_04_NEV.mp4.
+- A nyolc videóban mindenki mutassa meg a saját munkáját. A képernyőn ne legyen jelszó, API-kulcs vagy személyes tesztadat.
+- Az integrációs teszt előkészített eredményeket használt. A teljes AI-átírást és összefoglalást külön próbával lehet igazolni.
+- A kézi M04 próba státuszát a felvétel előtt ellenőrizzétek a tesztjegyzőkönyvben.
+- Repó és beadási ág – https://github.com/L1dy4/WebMob_alk_projekt/tree/integration/w04-m04
