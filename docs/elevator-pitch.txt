@@ -1,0 +1,68 @@
+GDE MeetingNotes
+Elevator Pitch szövegek és képernyős forgatókönyvek
+
+A szerepköröket a tényleges munkamegosztás alapján rendeljétek a négy csapattaghoz. A kapcsos zárójeles mondatot csak igazolható saját munkával töltsétek ki. A minták felolvasva, a képernyőn végzett lépésekkel együtt egy-két percre készültek.
+
+W04 • 1. Felhasználói felület
+
+Szöveg
+A webes beadandónkban két megbeszélés szövegét lehet egy képernyőn összevetni. Ha például két egymást követő ülésen ugyanarról beszéltünk, gyorsan meg lehet nézni, mi változott. Az Összehasonlítás menüpontban először kiválasztom a két megbeszélést, aztán megadom, hogy az átiratokat vagy az összefoglalókat szeretném látni. A két oldalon a cím és az időpont is megjelenik, így követhető, melyik anyagot nézem. A törölt rész balra, a hozzáadott rész jobbra kap jelölést. {A saját hozzájárulásom a felületen … volt.} Most átváltok az összefoglalókra, amelyek ebben a példában azonosak, így nincs kiemelt eltérés.
+
+Képernyő
+0:00–0:25 Megnyitni az Összehasonlítás nézetet. 0:25–0:50 Kijelölni két tesztmegbeszélést és megmutatni a címeket. 0:50–1:15 Átváltani az összefoglalókra, majd megmutatni a saját módosítást.
+
+W04 • 2. A különbségek kiemelése
+
+Szöveg
+Két hosszabb átiratnál nehéz elsőre észrevenni, ha például megváltozott egy határidő. A webes funkciónk a két szöveget összeveti. Ebben a példában hétfő helyett kedd szerepel a második megbeszélésben. A régi kifejezést áthúzás, az újat aláhúzás jelöli, a környező szöveg olvasható marad. Rövidebb anyagnál szavak és írásjelek szerint hasonlítunk, hosszabb szövegnél soronként. {A saját hozzájárulásom az összehasonlításhoz … volt.} Megmutatok egy azonos szövegpárt is, amelynél egyetlen szó sem kap változásjelölést. A példákhoz magyar ékezetes és többsoros tesztszöveget használtunk.
+
+Képernyő
+0:00–0:30 Mutatni a hétfő/kedd eltérést. 0:30–0:55 Váltani egy azonos párra. 0:55–1:15 Megnyitni az összehasonlító kódrészletet vagy a hozzá tartozó tesztet.
+
+W04 • 3. API és adatkezelés
+
+Szöveg
+A W04 képernyő a meglévő MeetingNotes szolgáltatást használja. A bejelentkezett fiók a saját megbeszéléseiből választhat. Kiválasztás után a kliens lekéri a két megbeszélés részleteit, majd a megfelelő átiratot vagy összefoglalót. Minden szöveg olvasható adatként kerül a képernyőre, ezért egy HTML-nek látszó rész is karakterekként jelenik meg. A folyamatosan futó feldolgozásokhoz és a megszakadt hálózati kérésekhez külön visszajelzést adunk. {Az API használatához és az adatkezeléshez a saját hozzájárulásom … volt.} A tesztben két külön fiók adataival ellenőrizhető, hogy a választóban csak a bejelentkezett fiók saját megbeszélései jelennek meg.
+
+Képernyő
+0:00–0:25 Megmutatni a tulajdonos tesztfiók listáját. 0:25–0:55 Megjeleníteni a HTML-nek látszó tesztszöveget vagy a feldolgozás alatt álló eredményt. 0:55–1:15 Megmutatni az API-kérést vagy az adatkezelési tesztet.
+
+W04 • 4. Tesztelés
+
+Szöveg
+A webes funkciónál azt ellenőriztük, hogy két azonos szöveg között nincs hamis eltérés, az eltérő részek olvashatók, és a HTML-szerű tartalom szövegként jelenik meg. Az egységtesztek lefedik a többsoros és a hosszú magyar szövegeket. A Chromium-próbákban megnéztük a hiányzó eredményt, a szerverhibát és a lekérés közbeni gyors nézetváltást is. A valódi .NET és OmegaAI szolgáltatáson előre elkészített tesztátiratokkal futott le a böngészős integráció. {A saját hozzájárulásom a teszteléshez … volt.} Most megmutatom, hogy melyik teszt fut le, és hogyan látszik ugyanaz a feltétel a webes felületen.
+
+Képernyő
+0:00–0:25 Megnyitni a tesztet vagy annak tényleges eredményét. 0:25–0:55 A felületen megmutatni a megfelelő esetet. 0:55–1:15 Megmutatni a tesztjegyzőkönyvet.
+
+M04 • 1. Android-rendszerintegráció
+
+Szöveg
+A mobilos funkció egy meglévő megbeszélésből előre kitöltött naptáreseményt készít. A részleteknél megnyomom a Hozzáadás a naptárhoz gombot. Az Android átadja a címet és a két időpontot a naptáralkalmazás szerkesztőjének. Innen a telefon szokásos felületén lehet átírni a címet vagy az időpontot, majd menteni vagy visszalépni. Ez a folyamat a rendszer eseménylétrehozó kérését használja, ezért a MeetingNotes alkalmazásnak saját naptárírási jogosultságot sem kell kérnie. {A saját hozzájárulásom az Android-rendszerintegrációhoz … volt.} A bemutatóban megmutatom a két képernyő közötti átadást és a naptár űrlapját.
+
+Képernyő
+0:00–0:25 Androidon megnyitni a megbeszélést. 0:25–0:50 Megnyomni a gombot, majd megmutatni a naptár adatait. 0:50–1:15 Visszalépni mentés nélkül, és megmutatni az Intent megvalósítását.
+
+M04 • 2. Dátum és időpont
+
+Szöveg
+A naptár számára a pontos időpontot kell átadni. A szerver dátumából megtartjuk a megadott időzónaeltolást. A régebbi, eltolás nélküli adatok a telefon helyi időzónájában értendők. Ebben a példában a megbeszélés este 23:45-kor kezdődik, és fél órás, ezért az űrlapon a befejezés már másnap 00:15. Ha a szerver még nem adott meg időtartamot, 60 perccel számolunk, és ezt becslésként jelezzük. {Az időkezeléshez a saját hozzájárulásom … volt.} Az egységtesztekben az éjfél körüli esetet, a nyári és téli időt, valamint a hibás dátumot is külön ellenőriztük.
+
+Képernyő
+0:00–0:25 Megmutatni az éjfélközeli teszteseményt. 0:25–0:55 Kiolvasni az űrlap két dátumát. 0:55–1:15 Megmutatni az időzónatesztet vagy a becslés megjegyzését.
+
+M04 • 3. Felhasználói folyamat
+
+Szöveg
+A megbeszélés részleteinél egy gombot adtunk a meglévő Android-felülethez. A gomb az adatok betöltése után használható. A naptári űrlapon a megbeszélés címe és időpontja már szerepel, így csak átnézem, és ha szeretném, javítom vagy elmentem. Ha visszalépek, nem jön létre esemény. Hiányzó kezdési időpontnál vagy elérhető naptár hiányában az alkalmazás rövid magyar üzenetet mutat. {A saját hozzájárulásom ehhez a folyamathoz … volt.} A bemutatóban először a normál útvonalat mutatom meg, utána egy olyan megbeszélést, amelyhez nincs érvényes kezdési idő.
+
+Képernyő
+0:00–0:25 Megnyitni a részleteket. 0:25–0:55 Szerkeszthető naptárűrlapot mutatni. 0:55–1:15 Megnyitni a hiányos teszttételt és megmutatni az üzenetet.
+
+M04 • 4. Android-tesztelés
+
+Szöveg
+A mobilos beadandó egységtesztjei ellenőrzik az időzónákat, az éjfél körüli időpontokat, a hibás kezdést és a hiányzó időtartam esetére számolt becslést. Külön Android-teszt vizsgálja, milyen mezőkkel nyitná meg a program a naptár űrlapját. A tényleges naptáros próbán a címet és az időpontokat az űrlapon ellenőrizzük, majd mentés nélkül bezárjuk. Ehhez a projekthez debug APK is fordítható. {A saját hozzájárulásom az ellenőrzéshez … volt.} Most megmutatom a tényleges teszteredményeket. Külön jelzem azokat a próbákat, amelyek még kézi ellenőrzésre várnak.
+
+Képernyő
+0:00–0:25 Megnyitni a Kotlin egységteszt eredményét. 0:25–0:50 Megmutatni az Android Intent tesztet és annak tényleges státuszát. 0:50–1:15 Megmutatni a debug buildet és az eszközös próbát, amennyiben az már elkészült.

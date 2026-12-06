@@ -2,6 +2,7 @@ package hu.omegacode.meetingnotes
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
@@ -25,6 +26,7 @@ import android.widget.Toast
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.OffsetDateTime
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.concurrent.Executors
 
@@ -263,6 +265,21 @@ class MainActivity : Activity() {
         val content = screen("Megbeszélés", id)
         val state = card(content)
         addLabel(state, "Állapot lekérdezése…", 14f, false, muted)
+        var calendarEvent: MeetingCalendarEvent? = null
+        val calendar = action(content, "Hozzáadás a naptárhoz") {
+            val event = calendarEvent
+            if (event == null) {
+                alert("Hiányzó kezdési idő", "A megbeszéléshez nincs használható kezdési időpont.")
+            } else {
+                try {
+                    startActivity(calendarInsertIntent(event))
+                } catch (_: ActivityNotFoundException) {
+                    alert("Naptár nem elérhető", "Nincs telepítve olyan naptáralkalmazás, amely eseményt tud létrehozni.")
+                } catch (_: SecurityException) {
+                    alert("Naptár nem elérhető", "A naptáralkalmazás megnyitása nem engedélyezett.")
+                }
+            }
+        }.apply { isEnabled = false }
         action(content, "Állapot frissítése") { showJob(id) }
         action(content, "Átirat") { showRemoteText("Átirat", "/meetings/${encode(id)}/transcript") }
         action(content, "Összesítő") { showRemoteText("Qwen összesítő", "/meetings/${encode(id)}/summary") }
@@ -286,6 +303,13 @@ class MainActivity : Activity() {
         }
         action(content, "Megbeszélés törlése", true) { deleteJob(id) }
         io({ client.get("/meetings/${encode(id)}").obj() }) { data ->
+            calendarEvent = meetingCalendarEvent(
+                data.optString("title"),
+                data.optString("started_at"),
+                data.optDouble("total_seconds"),
+                ZoneId.systemDefault()
+            )
+            calendar.isEnabled = true
             state.removeAllViews()
             addLabel(state, "Státusz: ${data.optString("status", "ismeretlen")}", 18f, true)
             addLabel(state, "Fázis: ${data.optString("stage", "—")}")
