@@ -114,3 +114,14 @@
 .list-tools .btn{min-height:36px;padding:8px 12px;font-size:12px}
 @media(max-width:800px){.job-row{flex-wrap:wrap}.job-row .job-details{min-width:calc(100% - 65px)}.job-row .mini-status{margin-left:55px}.job-row .job-open{margin-left:auto}}
 @media(max-width:420px){.job-row .btn-delete-job{padding:8px 10px}.job-row .job-open{padding:8px 11px}.detail-actions{flex-wrap:wrap}}
+
+.comparison-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.comparison-grid article { min-width: 0; overflow-wrap: anywhere; }
+.comparison-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.comparison-text ins { color: #174a30; background: #d7f4df; text-decoration: underline; }
+.comparison-text del { color: #75202a; background: #fce2e5; text-decoration: line-through; }
+@media (max-width: 640px) {
+  .comparison-grid { gap: .5rem; }
+  .comparison-grid article { padding: .75rem; }
+}

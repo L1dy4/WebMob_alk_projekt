@@ -52,7 +52,7 @@
     clipAudio:null, clipUrl:null, voiceConsent:false, autoEnrollTimer:null,
     status: { omega: false, queue: null, device: null }
   };
-  const titles = {dashboard:'Áttekintés', new:'Új megbeszélés', results:'Átiratok és összesítők', people:'Beszélőprofilok', system:'Rendszerállapot'};
+  const titles = {dashboard:'Áttekintés', new:'Új megbeszélés', results:'Átiratok és összesítők', compare:'Összehasonlítás', people:'Beszélőprofilok', system:'Rendszerállapot'};
 
   function toast(message, kind = 'success') {
     const el = document.createElement('div');
@@ -86,7 +86,7 @@
     const isJson = (response.headers.get('content-type') || '').includes('json');
     const data = isJson ? await response.json().catch(() => ({})) : await response.text();
     if (!response.ok) {
-      if (response.status === 401 && !path.startsWith('/auth/') && state.session) showLogin();
+      if (!options.signal?.aborted && response.status === 401 && !path.startsWith('/auth/') && state.session) showLogin();
       const error = new Error(detailMessage(data, `HTTP ${response.status}`));
       error.code = data?.code || ''; error.status = response.status;
       throw error;
@@ -196,6 +196,7 @@
     authMode(mode);
     if (mode==='change') return; // a bejelentkezett felhasználó profilja marad
     state.session = null;
+    comparison.reset();
     state.currentJob = null; state.currentJobId = null; state.people = []; state.recent = [];
     state.lastSegments = []; state.transcript = ''; state.summary = '';
     $('jobDetail').hidden = true; $('sampleManager').hidden = true;
@@ -212,6 +213,7 @@
     $('tenantName').textContent = session.email || '—';
     $('userAvatar').textContent = (session.client || 'M').trim()[0].toLocaleUpperCase('hu-HU');
     $('stateTenant').textContent = 'Egy központi API-kulcs';
+    if (state.view === 'compare') comparison.open();
     loadRecent(); renderJobLists();
     refreshMyMeetings();
     refreshAll();
@@ -271,6 +273,7 @@
     }catch(err){authFeedback(err.message);}
   }
   async function logout() {
+    comparison.reset();
     try {await api('/auth/logout',{method:'POST'});}catch{/* nincs aktív munkamenet */}
     csrfToken=null;
     showLogin();toast('Kijelentkeztél.');
@@ -295,11 +298,13 @@
   }
   function nav(view) {
     if (!titles[view]) return;
+    if (state.view === 'compare' && view !== 'compare') comparison.reset();
     state.view = view;
     all('[data-view]').forEach(el => el.classList.toggle('is-visible', el.dataset.view === view));
     all('[data-nav]').forEach(el => el.classList.toggle('is-active', el.dataset.nav === view));
     $('breadcrumbCurrent').textContent = titles[view];
     $('sidebar').classList.remove('is-open');
+    if (view === 'compare' && state.session) comparison.open();
     if (view === 'people') loadPeople();
     if (view === 'system') refreshSystem();
     if (view === 'results' && state.currentJobId) $('lookupJob').value = state.currentJobId;
@@ -1118,7 +1123,9 @@
     $('refreshSystem').addEventListener('click',()=>refreshSystem(true));
     window.addEventListener('beforeunload',()=>{stopJobMonitoring();stopRecorderTracks();});
   }
+  let comparison;
   function start() {
+    comparison = window.createMeetingComparison({api, dateTime});
     setupListeners();
     $('releaseStamp').textContent='HTML '+RELEASE;
     $('todayDate').textContent = new Intl.DateTimeFormat('hu-HU',{year:'numeric',month:'long',day:'numeric'}).format(new Date());

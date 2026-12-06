@@ -7,11 +7,13 @@
   <meta name="description" content="MeetingNotes – helyi AI-alapú hangátiratok, megbeszélés-összesítők és beszélőprofilok.">
   <title>MeetingNotes – Megbeszélések intelligensen</title>
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./css/site.css?v=174rc2single3">
+  <link rel="stylesheet" href="./css/site.css?v=w04">
   <!-- A külön weboldal kizárólag a MeetingNotesAPI-t hívja; nincs benne API-kulcs. -->
   <script src="./js/config.js" defer></script>
   <script src="./js/markdown.js?v=174rc2single3" defer></script>
-  <script src="./js/app.js?v=174rc2single3" defer></script>
+  <script src="./js/vendor/jsdiff.js" defer></script>
+  <script src="./js/comparison.js" defer></script>
+  <script src="./js/app.js?v=w04" defer></script>
 </head>
 <body>
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -53,6 +55,7 @@
         <button class="nav-link is-active" data-nav="dashboard"><svg><use href="#i-home"/></svg><span>Áttekintés</span></button>
         <button class="nav-link" data-nav="new"><svg><use href="#i-mic"/></svg><span>Új megbeszélés</span></button>
         <button class="nav-link" data-nav="results"><svg><use href="#i-file"/></svg><span>Átiratok és összesítők</span></button>
+        <button class="nav-link" data-nav="compare"><svg><use href="#i-file"/></svg><span>Összehasonlítás</span></button>
         <button class="nav-link" data-nav="people"><svg><use href="#i-users"/></svg><span>Beszélőprofilok</span></button>
         <button class="nav-link" data-nav="system"><svg><use href="#i-server"/></svg><span>Rendszerállapot</span></button>
       </nav>
@@ -102,6 +105,26 @@
             <div class="result-pane" data-result-pane="segments" hidden><div class="result-toolbar"><p>Beszélőnként címkézett, időbélyeges szakaszok.</p><button class="btn btn-subtle" id="downloadSegments"><svg><use href="#i-down"/></svg> JSON</button></div><label class="inline-check consent-row"><input id="voiceConsentSegments" type="checkbox"> Ellenőriztem a hozzájárulást: a jóváhagyott beszélő leghosszabb hangrészletei menthetők a profiljához (legfeljebb 20).</label><div id="segmentsContent" class="segments-list"><div class="empty compact">Beszélőszakasz még nem áll rendelkezésre.</div></div></div>
             <div class="result-pane" data-result-pane="summary" hidden><div class="result-toolbar"><p>Qwen-alapú összefoglaló, élő generálással.</p><button class="btn btn-subtle" id="regenerateSummary"><svg><use href="#i-refresh"/></svg> Újragenerálás</button><button class="btn btn-subtle" id="shareSummary"><svg><use href="#i-copy"/></svg> Megosztás</button><button class="btn btn-subtle" id="downloadSummary"><svg><use href="#i-down"/></svg> Markdown (.md)</button></div><div class="summary-content" id="summaryContent">Az összesítő a feldolgozás után jelenik meg.</div></div>
             <div class="result-pane" data-result-pane="matching" hidden><div class="matching-head"><div><h3>Automatikus beszélőjavaslatok</h3><p>Az ismert hangprofilokat a kész felvételhez hasonlítjuk. Az egyezés nem bizonyítja a személyazonosságot.</p></div><button class="btn btn-soft" id="suggestBtn"><svg><use href="#i-spark"/></svg> Azonosítás frissítése</button></div><div id="matchingList" class="matching-list"><div class="empty compact">A felismerési javaslatok a feldolgozás befejezése után jelennek meg.</div></div><label class="inline-check consent-row"><input id="voiceConsentMatching" type="checkbox"> A hangminták mentéséhez szükséges hozzájárulást ellenőriztem; a leghosszabb, tiszta szakaszok (max. 20/személy) automatikusan menthetők.</label><div id="autoEnrollmentInfo" class="enrollment-info" aria-live="polite"></div><button class="btn btn-primary" id="approveBtn" hidden><svg><use href="#i-check"/></svg> Ellenőrzött nevek jóváhagyása</button><div class="hint"><svg><use href="#i-info"/></svg><span>A hanghasonlósági százalék nem valószínűség. A bizonytalan eredmény ismeretlen marad, és kézzel javítható.</span></div></div>
+          </div>
+        </section>
+
+        <section class="view" data-view="compare" aria-labelledby="compareTitle">
+          <div class="page-heading"><h1 id="compareTitle">Összehasonlítás</h1></div>
+          <div class="panel padded comparison-options">
+            <label class="field">Első megbeszélés<select id="compareFirst"></select></label>
+            <label class="field">Második megbeszélés<select id="compareSecond"></select></label>
+            <label class="field">Eredmény típusa<select id="compareType">
+              <option value="transcript">Átirat</option><option value="summary">Összefoglaló</option>
+            </select></label>
+          </div>
+          <p id="compareStatus" role="status"></p>
+          <div class="two-column comparison-grid" id="compareResults" hidden>
+            <article class="panel padded"><h2 id="compareFirstTitle"></h2><p id="compareFirstDate"></p>
+              <div id="compareFirstText" class="comparison-text"></div>
+            </article>
+            <article class="panel padded"><h2 id="compareSecondTitle"></h2><p id="compareSecondDate"></p>
+              <div id="compareSecondText" class="comparison-text"></div>
+            </article>
           </div>
         </section>
 
