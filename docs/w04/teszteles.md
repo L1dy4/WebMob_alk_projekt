@@ -10,3 +10,5 @@
 | W04-06 | Playwright alatt az egyik eredmény kérésére 503-as választ adj. | A képernyő érthető hibaüzenetet ad. | Sikeres, helyi Playwright és Chromium. |
 | W04-07 | Playwright alatt válts nézetet egy késleltetett válasz alatt. | A választott új nézet eredménye megmarad. | Sikeres, helyi Playwright és Chromium. |
 | W04-08 | Indítsd el a teljes helyi HTTP-stacket szintetikus átiratokkal, majd jelentkezz be böngészőből és hasonlíts össze két tételt. | A tulajdonos két megbeszélése összevethető, a másik fiók tétele nem szerepel a listában. | Sikeres, valódi .NET API, SQLite és OmegaAI HTTP szolgáltatás. Az átiratok előkészített tesztadatok. |
+
+[Webes CI](https://github.com/L1dy4/WebMob_alk_projekt/actions/runs/47666861812) · [Valódi szerveres integráció CI](https://github.com/L1dy4/WebMob_alk_projekt/actions/runs/47666861823)

@@ -6,9 +6,11 @@
 - [x] Közös HTTP-integráció valós .NET 10 API-val, SQLite-tal és OmegaAI-val, előkészített átiratokkal.
 - [x] M04 Kotlin egységtesztek, debug APK és instrumentációs APK fordítása.
 - [x] Tantárgyanként README, fejlesztői leírás és tesztelési jegyzőkönyv.
-- [ ] Android API 35 emulátoros futás és tényleges naptárűrlap ellenőrzése.
+- [x] A Calendar Intent műszerezett tesztje Android API 35 emulátoron.
+- [ ] A tényleges naptárűrlap megnyitása és ellenőrzése.
 - [ ] Teszt mentés nélküli bezárással és naptáralkalmazás nélküli környezetben.
-- [ ] A GitHub Actions futások végleges állapotának ellenőrzése.
-- [ ] Tantárgyanként 2–4 képernyőkép vagy rövid funkcióbemutató véglegesítése.
+- [x] A webes, szerveres, Android APK és emulátoros CI sikeres futásainak ellenőrzése.
+- [x] A W04-hez két böngészős képernyőkép előkészített tesztadatokkal.
+- [ ] M04 képernyőképek vagy rövid funkcióbemutató a tényleges naptáralkalmazással.
 - [ ] A valódi személyes hozzájárulások alapján a nyolc pitch személyre szabása és felvétele.
 - [ ] A leadandók e-mailes beküldése.
